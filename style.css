@@ -1,0 +1,158 @@
+/*
+Theme Name: the7dtchild
+Author: Dream-Theme
+Author URI: http://dream-theme.com/
+Description: The7 is perfectly scalable, performance and SEO optimized, responsive, retina ready multipurpose WordPress theme. It will fit every site – big or small. From huge corporate portals to studio or personal sites – The7 will become a great foundation for your next project!
+Version: 1.0.0
+License: This WordPress theme is comprised of two parts: (1) The PHP code and integrated HTML are licensed under the GPL license as is WordPress itself.  You will find a copy of the license text in the same directory as this text file. Or you can read it here: http://wordpress.org/about/gpl/ (2) All other parts of the theme including, but not limited to the CSS code, images, and design are licensed according to the license purchased. Read about licensing details here: http://themeforest.net/licenses/regular_extended
+Template: dt-the7
+*/
+
+/*
+ |------------------------------------------------------------
+ | Single Post (moved from inline styles in single-post.php)
+ | Optimise Learning — Blog layout, hero, TOC, related, etc.
+ |------------------------------------------------------------
+*/
+
+/* ===== Layout + spacing ===== */
+.single-post .fancy-date{display:none!important}
+.single-post .ol-container{max-width:1280px;margin:0 auto;padding:0 24px}
+.single-post .ol-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:56px}
+.single-post .flow>*+*{margin-top:clamp(12px,1.6vw,18px)} /* light vertical rhythm */
+
+/* ===== Back link ===== */
+.single-post .ol-back{text-align:left;margin:0 0 20px}
+.single-post .ol-back a{color:#244b6a;text-decoration:none;font-size:.95rem}
+.single-post .ol-back a:hover{text-decoration:underline}
+
+/* ===== HERO (spans grid, image RIGHT on desktop) ===== */
+.single-post .ol-hero-row{grid-column:1 / -1;margin:8px 0 16px}
+.single-post .ol-hero__grid{
+  display:grid;align-items:stretch;
+  grid-template-columns:1fr 1.1fr; /* text | image */
+  height: 100%;
+  border:1px solid #e6eef6;          /* one shared border */
+  /* border-radius removed */
+  /* overflow:hidden; */                    /* clip inner corners */
+  box-shadow:0 6px 24px rgba(16,42,67,.06); /* one shared shadow */
+}
+
+/* Equal-height, connected hero panels */
+.single-post .ol-hero__inner,
+.single-post .ol-hero__media{
+  /* height:100%; */
+  flex: 1;
+  display:flex;
+  flex-direction:column;
+  border:0; /* remove individual border */
+  box-shadow:none;
+}
+.single-post .ol-hero__inner{ 
+  background:#f8fbfe; 
+  /* border-radius removed */
+  padding:0;
+}
+.single-post .ol-hero__media img{ 
+  width:100%; 
+  height:100%; 
+  object-fit:cover; 
+  min-height:100%; 
+  border:0; /* border-radius removed */
+}
+
+/* Responsive safety: keep wrappers clean on mobile too */
+@media (max-width:900px){
+  .single-post .ol-hero__grid{ /* border-radius removed; overflow:hidden; */ height:auto; }
+  .single-post .ol-hero__inner, .single-post .ol-hero__media img{ height:auto; }
+}
+
+.single-post .ol-hero__inner{
+  order:1;
+  background:#f8fbfe;
+  padding:0;
+  box-shadow:none;
+}
+.single-post .ol-hero__media{order:2}
+.single-post .ol-hero__media img{
+  width:100%;object-fit:cover;border:0; /* border-radius removed */
+}
+.single-post .entry-title{
+  font-size:clamp(2rem,2.4vw,2.6rem);line-height:1.15;font-weight:800;color:#1b3951;margin:0 0 2px
+}
+.single-post .entry-meta{
+  color:#6a6f76;font-size:.95rem;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;
+  margin-top:10px;
+}
+.single-post .entry-meta .meta__sep{display:none} /* no dots when flexing */
+
+/* ===== Content ===== */
+.single-post .ol-entry .entry-content{max-width:920px;margin:0 auto;font-size:1.06rem;line-height:1.68;color:#1d1f21}
+.single-post .ol-entry .entry-content p{margin:0 0 .85em}
+.single-post .ol-entry .entry-content > p:first-of-type{font-size:1.09rem;line-height:1.72;color:#2a3846;margin-bottom:1.1em}
+.single-post .ol-entry .entry-content h2{margin:1.5em 0 .55em;font-size:1.6rem;color:#2B6285;font-weight:800;scroll-margin-top:92px}
+.single-post .ol-entry .entry-content h3{margin:1.15em 0 .45em;font-size:1.3rem;font-weight:700;scroll-margin-top:92px}
+.single-post .ol-entry ul{padding-left:1.2em;margin:0 0 .9em}
+.single-post .ol-entry li{margin:.35em 0}
+.single-post .ol-entry blockquote{border-left:4px solid #2B6285;padding:.6em 1em;background:#f7f9fb;border-radius:6px;color:#24303a}
+.single-post .ol-entry table{width:100%;border-collapse:collapse;font-size:.95rem;margin:1.2em 0}
+.single-post .ol-entry th,.single-post .ol-entry td{border:1px solid #e6edf3;padding:.6em .7em;text-align:left}
+
+/* ===== TOC Sidebar ===== */
+.single-post .ol-sidebar{position:relative}
+.single-post .ol-toc{
+  position:sticky;top:68px;padding:14px 14px 12px;background:#f8fbfe;
+  border:1px solid #e7eef6;border-radius:12px;font-size:.95rem;box-shadow:0 3px 18px rgba(16,42,67,.05)
+}
+.single-post .ol-toc__title{font-weight:800;margin-bottom:8px;color:#17324a}
+.single-post .ol-toc ul{list-style:none;margin:0;padding:0}
+.single-post .ol-toc li{margin:3px 0}
+.single-post .ol-toc li.lvl-3{margin-left:14px;font-size:.93em}
+.single-post .ol-toc a{color:#244b6a;text-decoration:none;border-left:3px solid transparent;padding-left:8px;display:block;line-height:1.35}
+.single-post .ol-toc a:hover{text-decoration:underline}
+.single-post .ol-toc a.active{border-left-color:#2B6285;font-weight:600}
+
+/* ===== CTA + Author ===== */
+.single-post .ol-cta{background:#2B6285;color:#fff;padding:34px;margin:46px auto;border-radius:12px;text-align:center}
+.single-post .ol-cta h2{color:#fff;margin:0 0 12px;font-size:1.45rem}
+.single-post .ol-cta .btn{display:inline-block;background:#feb820;color:#111;padding:12px 22px;border-radius:8px;font-weight:700;text-decoration:none}
+.single-post .ol-author{max-width:920px;margin:40px auto;display:flex;gap:16px;align-items:center;background:#f6f8fb;padding:18px;border-radius:12px}
+.single-post .ol-author__avatar img{border-radius:50%;width:72px;height:72px;object-fit:cover}
+.single-post .ol-author__name{font-weight:700;margin-bottom:4px}
+.single-post .ol-author__bio{color:#4a4f55;font-size:.96rem}
+
+/* ===== Related ===== */
+.single-post .ol-related{max-width:1280px;margin:60px auto 16px;padding:0 24px}
+.single-post .ol-related h3{text-align:center;font-size:1.4rem;margin:0 0 20px}
+.single-post .ol-related__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.single-post .ol-card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.06);text-decoration:none;transition:transform .18s ease}
+.single-post .ol-card:hover{transform:translateY(-3px)}
+.single-post .ol-card img{width:100%;height:160px;object-fit:cover;display:block}
+.single-post .ol-card__title{padding:12px 12px 14px;color:#0f1720;font-size:1rem;line-height:1.3}
+
+/* ===== Responsive ===== */
+@media (max-width:1140px){
+  .single-post .ol-grid{grid-template-columns:1fr;gap:36px}
+  .single-post .ol-sidebar{order:-1}
+}
+@media (max-width:900px){
+  .single-post .ol-hero__grid{grid-template-columns:1fr;gap:18px; height:auto;}
+  .single-post .ol-hero__media{order:1}
+  .single-post .ol-hero__inner{order:2}
+  .single-post .ol-hero__media img{height:auto}
+}
+@media (max-width:640px){
+  .single-post .ol-related__grid{grid-template-columns:1fr 1fr}
+  .single-post .ol-cta{padding:26px}
+}
+
+/* Alignment fix (legacy padding override) */
+.single-post .ol-hero{ padding-left:0 !important; padding-right:0 !important; }
+
+/* First block should sit tight under the hero */
+.single-post .ol-entry .entry-content > :first-child{ margin-top:0 !important; }
+
+.meta__updated {
+font-size: .75rem;
+color: #1b3951 !important
+}
