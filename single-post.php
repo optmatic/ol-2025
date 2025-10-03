@@ -87,26 +87,30 @@ function ol_inject_ids_and_toc($html){
           <?php wp_link_pages(['before'=>'<div class="page-links">Pages:','after'=>'</div>']); ?>
         </div>
 
-        <!-- CTA -->
-        <section class="ol-cta" aria-labelledby="cta-title">
-          <h2 id="cta-title">Ready to boost your child’s confidence?</h2>
-          <a class="btn" href="/free-trial-booking/">Book a free trial</a>
+            <!-- AUTHOR (lean footer) -->
+            <section class="ol-author ol-author--bare" aria-label="Author">
+          <p class="ol-author__line" style="font-weight: 600;">TRACEY HAND | CO‑FOUNDER</p>
+          <p class="ol-author__brand"><a href="/" style="font-weight: 600;">OPTIMISE LEARNING</a></p>
         </section>
 
-        <!-- AUTHOR -->
-        <section class="ol-author">
-          <div class="ol-author__avatar"><?php echo get_avatar( get_the_author_meta('ID'), 96 ); ?></div>
-          <div class="ol-author__meta">
-            <div class="ol-author__name"><?php the_author(); ?></div>
-            <div class="ol-author__bio"><?php the_author_meta('description'); ?></div>
-          </div>
+        <!-- CTA (conversion band) -->
+        <section class="ol-cta ol-cta--band" aria-labelledby="cta-title">
+          <h2 id="cta-title" class="ol-cta__title">Start Optimising Your Child’s School Achievements Today!</h2>
+          <p class="ol-cta__sub">
+            Our academic tutoring services have assisted hundreds of students throughout Australia 
+            to develop their self‑confidence and improve their achievements at school.<br>
+            Contact us to discuss your child’s learning needs and academic goals.
+          </p>
+          <a class="btn ol-cta__btn" href="/free-trial-booking/">Book a Free Trial Lesson</a>
         </section>
+
+    
 
         <footer class="entry-footer">
-          <div class="ol-tax">
+          <!-- <div class="ol-tax">
             <?php the_category(' '); ?>
             <?php the_tags('<span class="ol-tags">', ' ', '</span>'); ?>
-          </div>
+          </div> -->
         </footer>
       </article>
 

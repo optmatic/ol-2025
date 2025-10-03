@@ -394,8 +394,127 @@ function custom_script(){
 </script>";
 }
 
-/** OL – GF modal: stop auto-scroll/jumps for Form 12 */
-add_filter('gform_prevent_scroll_12', '__return_true');        // no scroll on page change
-add_filter('gform_confirmation_anchor_12', '__return_false');  // no jump on confirmation
+// -----------------------------------------------------------------------------
+// [ol_blog_grid per_page="9" cols="3" category="" show_excerpt="true"]
+// Simple, performant blog grid that matches your .ol- styles in style.css
+// -----------------------------------------------------------------------------
+function ol_blog_grid_shortcode( $atts ) {
+    $a = shortcode_atts([
+        'per_page'     => 9,        // posts per page
+        'cols'         => 3,        // 1–4, controls CSS grid columns via data-attr
+        'category'     => '',       // optional category slug (or comma-separated slugs)
+        'show_excerpt' => 'true',   // "true" | "false"
+        'orderby'      => 'date',
+        'order'        => 'DESC',
+    ], $atts, 'ol_blog_grid' );
 
+    // Pagination works even on a static page
+    $paged = max( 1, get_query_var('paged') ?: get_query_var('page') ?: 1 );
 
+    $args = [
+        'post_type'           => 'post',
+        'post_status'         => 'publish',
+        'posts_per_page'      => (int) $a['per_page'],
+        'paged'               => $paged,
+        'orderby'             => sanitize_text_field( $a['orderby'] ),
+        'order'               => sanitize_text_field( $a['order'] ),
+        'ignore_sticky_posts' => true,
+    ];
+    if ( ! empty( $a['category'] ) ) {
+        $args['category_name'] = sanitize_title( $a['category'] );
+    }
+
+    $q = new WP_Query( $args );
+    if ( ! $q->have_posts() ) {
+        return '';
+    }
+
+    ob_start();
+
+    // Outer container + grid (your CSS targets these classes)
+    printf(
+        '<section class="ol-hero ol-hero--blog"><div class="ol-hero__inner"><div class="ol-blog-archive" data-cols="%d"><div class="ol-blog-grid">',
+        min(4, max(1, (int) $a['cols']))
+    );
+
+    while ( $q->have_posts() ) : $q->the_post();
+        // Reading time ~200wpm
+        $words = str_word_count( wp_strip_all_tags( get_the_content() ) );
+        $mins  = max( 1, ceil( $words / 200 ) );
+
+        $thumb_url = get_the_post_thumbnail_url( get_the_ID(), 'large' );
+        ?>
+        <article class="ol-card">
+            <a class="ol-card__media" href="<?php the_permalink(); ?>">
+                <?php if ( $thumb_url ) : ?>
+                    <img src="<?php echo esc_url( $thumb_url ); ?>"
+                         alt="<?php the_title_attribute(); ?>" loading="lazy">
+                <?php else : ?>
+                    <div class="ol-card__placeholder" aria-hidden="true"></div>
+                <?php endif; ?>
+            </a>
+
+            <div class="ol-card__body">
+                <div class="ol-card__cats">
+                    <?php
+                    $cats = get_the_category();
+                    if ( $cats ) {
+                        foreach ( $cats as $c ) {
+                            printf(
+                                '<a href="%s">%s</a>',
+                                esc_url( get_category_link( $c->term_id ) ),
+                                esc_html( $c->name )
+                            );
+                        }
+                    }
+                    ?>
+                </div>
+
+                <h3 class="ol-card__title">
+                    <a href="<?php the_permalink(); ?>"><?php the_title(); ?></a>
+                </h3>
+
+                <?php if ( 'true' === strtolower( $a['show_excerpt'] ) ) : ?>
+                    <p class="ol-card__excerpt">
+                        <?php echo esc_html( wp_trim_words( get_the_excerpt(), 22, '…' ) ); ?>
+                    </p>
+                <?php endif; ?>
+
+                <div class="ol-card__meta">
+                    <time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>">
+                        <?php echo esc_html( get_the_date() ); ?>
+                    </time>
+                    <span class="sep">•</span>
+                    <span><?php echo esc_html( $mins ); ?> min read</span>
+                </div>
+            </div>
+        </article>
+        <?php
+    endwhile;
+
+    echo '</div>'; // .ol-blog-grid
+
+    // Pagination
+    $links = paginate_links( [
+        'total'     => $q->max_num_pages,
+        'current'   => $paged,
+        'type'      => 'array',
+        'mid_size'  => 1,
+        'prev_text' => '‹ Prev',
+        'next_text' => 'Next ›',
+    ] );
+
+    if ( $links ) {
+        echo '<nav class="ol-pagination"><ul>';
+        foreach ( $links as $link ) {
+            echo '<li>' . $link . '</li>';
+        }
+        echo '</ul></nav>';
+    }
+
+    echo '</div></div></section>'; // close .ol-blog-archive, .ol-hero__inner, .ol-hero
+
+    wp_reset_postdata();
+    return ob_get_clean();
+}
+add_shortcode( 'ol_blog_grid', 'ol_blog_grid_shortcode' );
